@@ -1,0 +1,278 @@
+/*
+ * Compact UI stylesheet for Foundry VTT V13.
+ * Reference: Plutonium optional-compact-*.css, adapted for V13 DOM and layered
+ * cleanly under @layer modules with :where(html.<feature-class>) root gating.
+ */
+
+@layer modules {
+  /* ------------------------------------------------------------------------ */
+  /*  Shared Sticky Folder Header Compaction                                  */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--scenes) :is(#scenes, #scenes-popout) li.folder > .folder-header,
+  :where(html.compact-ui--actors) :is(#actors, #actors-popout) li.folder > .folder-header,
+  :where(html.compact-ui--items) :is(#items, #items-popout) li.folder > .folder-header,
+  :where(html.compact-ui--journal) :is(#journal, #journal-popout) li.folder > .folder-header,
+  :where(html.compact-ui--tables) :is(#tables, #tables-popout) li.folder > .folder-header,
+  :where(html.compact-ui--cards) :is(#cards, #cards-popout) li.folder > .folder-header,
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) li.folder > .folder-header,
+  :where(html.compact-ui--macros) :is(#macros, #macros-popout) li.folder > .folder-header {
+    padding: 0 6px;
+  }
+
+  :where(html.compact-ui--scenes) :is(#scenes, #scenes-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--actors) :is(#actors, #actors-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--items) :is(#items, #items-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--journal) :is(#journal, #journal-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--tables) :is(#tables, #tables-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--cards) :is(#cards, #cards-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--macros) :is(#macros, #macros-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header {
+    top: calc(var(--sidebar-folder-height) * 1);
+  }
+
+  :where(html.compact-ui--scenes) :is(#scenes, #scenes-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--actors) :is(#actors, #actors-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--items) :is(#items, #items-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--journal) :is(#journal, #journal-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--tables) :is(#tables, #tables-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--cards) :is(#cards, #cards-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--macros) :is(#macros, #macros-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header {
+    top: calc(var(--sidebar-folder-height) * 2);
+  }
+
+  :where(html.compact-ui--scenes) :is(#scenes, #scenes-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--actors) :is(#actors, #actors-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--items) :is(#items, #items-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--journal) :is(#journal, #journal-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--tables) :is(#tables, #tables-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--cards) :is(#cards, #cards-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header,
+  :where(html.compact-ui--macros) :is(#macros, #macros-popout) li.folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header + .subdirectory > .folder > .folder-header {
+    top: calc(var(--sidebar-folder-height) * 3);
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /*  Thumbnail Document Directories (Actors, Items, Tables, Cards, Macros)   */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--actors) :is(#actors, #actors-popout) .directory-item.actor,
+  :where(html.compact-ui--items) :is(#items, #items-popout) .directory-item.item,
+  :where(html.compact-ui--tables) :is(#tables, #tables-popout) .directory-item.rolltable,
+  :where(html.compact-ui--cards) :is(#cards, #cards-popout) .directory-item.cards,
+  :where(html.compact-ui--macros) :is(#macros, #macros-popout) .directory-item.macro {
+    position: relative;
+    line-height: 24px;
+  }
+
+  :where(html.compact-ui--actors) :is(#actors, #actors-popout) .directory-item.actor .thumbnail,
+  :where(html.compact-ui--items) :is(#items, #items-popout) .directory-item.item .thumbnail,
+  :where(html.compact-ui--tables) :is(#tables, #tables-popout) .directory-item.rolltable .thumbnail,
+  :where(html.compact-ui--cards) :is(#cards, #cards-popout) .directory-item.cards .thumbnail,
+  :where(html.compact-ui--macros) :is(#macros, #macros-popout) .directory-item.macro .thumbnail {
+    clip-path: inset(12px 0 12px 0);
+    position: absolute;
+    margin-top: -11px;
+    margin-bottom: -14px;
+  }
+
+  :where(html.compact-ui--actors) :is(#actors, #actors-popout) .directory-item.actor .entry-name,
+  :where(html.compact-ui--items) :is(#items, #items-popout) .directory-item.item .entry-name,
+  :where(html.compact-ui--tables) :is(#tables, #tables-popout) .directory-item.rolltable .entry-name,
+  :where(html.compact-ui--cards) :is(#cards, #cards-popout) .directory-item.cards .entry-name,
+  :where(html.compact-ui--macros) :is(#macros, #macros-popout) .directory-item.macro .entry-name {
+    position: relative;
+    padding-top: 2px;
+    padding-left: 56px;
+    line-height: unset;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /*  Journal Entries Directory                                               */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--journal) :is(#journal, #journal-popout) .directory-item.journalentry {
+    position: relative;
+    line-height: 24px;
+  }
+
+  :where(html.compact-ui--journal) :is(#journal, #journal-popout) .directory-item.journalentry .entry-name {
+    position: relative;
+    padding-top: 2px;
+    padding-left: 8px;
+    line-height: unset;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /*  Scenes Directory                                                        */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--scenes) :is(#scenes, #scenes-popout) .directory-item.scene {
+    line-height: 30px;
+    height: 30px;
+    margin-bottom: 3px;
+  }
+
+  :where(html.compact-ui--scenes) :is(#scenes, #scenes-popout) .directory-item.scene .entry-name {
+    display: inline-block;
+    line-height: 30px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /*  Compendium Packs Directory                                              */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) .compendium:not([hidden]) {
+    display: flex;
+    align-items: center;
+    height: initial;
+  }
+
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) .compendium .compendium-banner {
+    position: absolute;
+  }
+
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) .compendium .compendium-name {
+    position: relative;
+    order: 1;
+    width: 100%;
+    min-width: 0;
+    justify-content: left;
+  }
+
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) .compendium .compendium-name strong {
+    text-align: left;
+  }
+
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) .compendium .compendium-footer {
+    position: relative;
+    order: 2;
+    bottom: unset;
+    left: unset;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 100%;
+    margin-right: 3px;
+    align-self: center;
+  }
+
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) .compendium .compendium-footer .source {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 70px;
+    overflow: hidden;
+  }
+
+  :where(html.compact-ui--compendiums) :is(#compendium, #compendium-popout) .compendium .status-icons {
+    position: relative;
+    z-index: 1;
+    font-size: 50%;
+    height: 100%;
+    padding: 3px 3px 3px 0;
+    order: 3;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /*  Directory Action Buttons                                                */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--directory-buttons) .sidebar-tab .action-buttons button {
+    height: 20px;
+    line-height: 18px;
+    min-height: 0;
+  }
+
+  :where(html.compact-ui--directory-buttons) .sidebar-tab .action-buttons :is(.create-entity, .create-document) {
+    margin-right: 0;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /*  Window Header Bar (Legacy Application V1)                               */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--window-bar) .window-app:not(.monarch, .dnd5e2, .minimized) .window-header a:not(.close, .document-id-link) {
+    margin: 0;
+    padding: 0 4px;
+    background: rgba(85, 85, 85, 0.4);
+    border: 1px solid rgba(119, 119, 119, 0.5333333333);
+    border-bottom: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  :where(html.compact-ui--window-bar) .window-app:not(.monarch, .dnd5e2, .minimized) .window-header a:not(.close, .document-id-link):hover {
+    background: rgba(51, 51, 51, 0.5333333333);
+  }
+
+  :where(html.compact-ui--window-bar) .window-app:not(.monarch, .dnd5e2, .minimized) .window-header a.close {
+    background: rgba(170, 0, 0, 0.4);
+    border: 1px solid rgba(204, 0, 0, 0.5333333333);
+    border-bottom: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    font-size: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 100%;
+    margin: 0 -8px 0 0;
+  }
+
+  :where(html.compact-ui--window-bar) .window-app:not(.monarch, .dnd5e2, .minimized) .window-header a.close:hover {
+    background: rgba(136, 0, 0, 0.5333333333);
+  }
+
+  :where(html.compact-ui--window-bar) .window-app:not(.monarch, .dnd5e2, .minimized) .window-header a.close i {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /*  Compact Chat Log                                                        */
+  /* ------------------------------------------------------------------------ */
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .chat-message {
+    padding: 4px 0.5rem;
+  }
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .message {
+    border-radius: 0;
+  }
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .message.cui-chat-trim-top {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 3px;
+  }
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .message.cui-chat-trim-bottom {
+    border-bottom-width: 1px;
+    margin-bottom: 0;
+    border-bottom-style: dotted;
+  }
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .message.cui-chat-trim-top .message-header .message-sender {
+    display: none;
+  }
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .message.cui-chat-trim-top--inspecting .message-header .message-sender {
+    display: flex;
+  }
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .chat-message.cui-chat-trim-top .message-metadata {
+    display: none;
+  }
+
+  :where(html.compact-ui--chat) :is(#chat, #chat-popout) .chat-message.cui-chat-trim-top--inspecting .message-metadata {
+    display: flex;
+  }
+}

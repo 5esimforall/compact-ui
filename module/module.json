@@ -1,0 +1,39 @@
+{
+  "id": "compact-ui",
+  "title": "Compact UI · 紧凑界面",
+  "description": "参考 Plutonium 紧凑界面实现，为 Foundry V13 的各侧栏目录、目录按钮、聊天记录与旧版窗口标题栏提供可独立开关的紧凑样式。",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351",
+    "maximum": "13"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/compact-ui.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "cn",
+      "name": "简体中文",
+      "path": "lang/cn.json"
+    },
+    {
+      "lang": "zh",
+      "name": "中文",
+      "path": "lang/cn.json"
+    },
+    {
+      "lang": "zh-CN",
+      "name": "简体中文",
+      "path": "lang/cn.json"
+    }
+  ]
+}

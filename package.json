@@ -1,0 +1,16 @@
+{
+  "name": "compact-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "node tools/check-lang.mjs && node --check module/scripts/features.mjs && node --check module/scripts/chat.mjs && node --check module/scripts/main.mjs && node --check tools/check-lang.mjs && node --check tools/package.mjs && tsc --noEmit",
+    "package": "node tools/package.mjs"
+  },
+  "devDependencies": {
+    "fvtt-types": "github:5esimforall/fvtt-types-v13#v13.351.1",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2"
+  }
+}
